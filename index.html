@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vi Learning Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --red:#E2001A;--red2:#FF1A30;--yellow:#FFD000;
+  --dark:#0D0D0D;--dark2:#161616;--dark3:#1E1E1E;
+  --white:#FFFFFF;--off:#F5F3EE;--muted:rgba(255,255,255,0.45);
+  --border:rgba(255,255,255,0.08);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--dark);color:var(--white);overflow-x:hidden}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;height:66px;
+  background:rgba(13,13,13,0.85);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{width:44px;height:44px;position:relative;display:flex;align-items:center;justify-content:center}
+.logo-vi{font-family:'Syne',sans-serif;font-weight:800;font-size:28px;color:var(--red);line-height:1;letter-spacing:-1px}
+.logo-dot{position:absolute;bottom:2px;right:0;width:10px;height:10px;background:var(--yellow);border-radius:50%}
+.nav-name{font-family:'Syne',sans-serif;font-weight:600;font-size:15px;color:var(--white);letter-spacing:0.01em}
+.nav-name span{color:var(--red)}
+.nav-links{display:flex;gap:36px}
+.nav-links a{font-size:13px;color:var(--muted);text-decoration:none;font-weight:400;transition:color 0.2s;letter-spacing:0.02em}
+.nav-links a:hover{color:var(--white)}
+.nav-actions{display:flex;gap:12px;align-items:center}
+.btn-outline{font-size:13px;color:var(--white);background:none;border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:8px 20px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;transition:all 0.2s;text-decoration:none;display:inline-flex;align-items:center}
+.btn-outline:hover{border-color:var(--red);color:var(--red)}
+.btn-red{font-size:13px;color:var(--white);background:var(--red);border:none;border-radius:8px;padding:9px 22px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;transition:all 0.2s;text-decoration:none;display:inline-flex;align-items:center}
+.btn-red:hover{background:var(--red2);transform:translateY(-1px)}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  padding:120px 48px 80px;position:relative;overflow:hidden;
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 40%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 40%,transparent 100%);
+}
+.hero-glow{
+  position:absolute;top:-200px;right:-100px;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(226,0,26,0.18) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-glow2{
+  position:absolute;bottom:-100px;left:10%;
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,208,0,0.07) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-content{position:relative;z-index:2;max-width:900px}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--yellow);margin-bottom:28px;
+  animation:fadeUp 0.8s ease both;
+}
+.hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--yellow)}
+h1{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(52px,7vw,96px);line-height:0.95;letter-spacing:-0.03em;
+  margin-bottom:32px;
+  animation:fadeUp 0.8s 0.1s ease both;
+}
+h1 .serif{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;color:var(--red)}
+h1 .outline{-webkit-text-stroke:1px rgba(255,255,255,0.3);color:transparent}
+.hero-sub{
+  font-size:18px;color:var(--muted);line-height:1.7;max-width:540px;
+  margin-bottom:48px;font-weight:300;
+  animation:fadeUp 0.8s 0.2s ease both;
+}
+.hero-actions{
+  display:flex;gap:16px;align-items:center;flex-wrap:wrap;
+  animation:fadeUp 0.8s 0.3s ease both;
+}
+.btn-hero{
+  font-size:15px;color:var(--white);background:var(--red);border:none;
+  border-radius:10px;padding:15px 32px;cursor:pointer;
+  font-family:'Syne',sans-serif;font-weight:600;
+  transition:all 0.25s;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-hero:hover{background:var(--red2);transform:translateY(-2px);box-shadow:0 12px 32px rgba(226,0,26,0.35)}
+.btn-hero-ghost{
+  font-size:15px;color:rgba(255,255,255,0.7);background:none;
+  border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:15px 32px;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-weight:400;
+  transition:all 0.2s;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-hero-ghost:hover{border-color:rgba(255,255,255,0.4);color:var(--white)}
+.hero-scroll{
+  position:absolute;bottom:40px;left:48px;z-index:2;
+  display:flex;align-items:center;gap:12px;
+  font-size:11px;color:rgba(255,255,255,0.3);letter-spacing:0.1em;text-transform:uppercase;
+  animation:fadeUp 0.8s 0.5s ease both;
+}
+.hero-scroll::after{content:'';width:40px;height:1px;background:rgba(255,255,255,0.2)}
+
+/* FLOATING CARDS */
+.hero-visual{
+  position:absolute;right:48px;top:50%;transform:translateY(-50%);
+  z-index:2;width:380px;
+  animation:fadeLeft 1s 0.4s ease both,float 5s 1.4s ease-in-out infinite;
+}
+.card{
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);
+  border-radius:16px;padding:20px 24px;backdrop-filter:blur(20px);
+}
+.card-main{margin-bottom:16px}
+.card-header{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.card-dot{width:8px;height:8px;border-radius:50%}
+.card-dot.green{background:#22C55E}
+.card-dot.yellow{background:var(--yellow)}
+.card-dot.red{background:var(--red)}
+.card-title{font-size:13px;font-weight:500;color:rgba(255,255,255,0.7)}
+.card-label{font-size:10px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px}
+.card-val{font-family:'Syne',sans-serif;font-size:28px;font-weight:700;color:var(--white);line-height:1}
+.card-sub{font-size:12px;color:rgba(255,255,255,0.4);margin-top:4px}
+.bar-row{margin-top:18px}
+.bar-label{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:6px}
+.bar-track{height:5px;background:rgba(255,255,255,0.08);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;background:var(--red)}
+.bar-fill.yellow{background:var(--yellow)}
+.bar-fill.green{background:#22C55E}
+.card-sm{padding:14px 18px}
+.card-sm-row{display:flex;gap:12px;margin-bottom:0}
+.card-sm-item{flex:1}
+.card-sm-val{font-family:'Syne',sans-serif;font-size:20px;font-weight:700}
+.card-sm-lbl{font-size:10px;color:rgba(255,255,255,0.35);margin-top:2px}
+.ai-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(226,0,26,0.15);border:1px solid rgba(226,0,26,0.25);
+  border-radius:100px;padding:5px 12px;font-size:11px;font-weight:500;color:var(--red);
+  margin-bottom:10px;
+}
+.ai-dot{width:6px;height:6px;border-radius:50%;background:var(--red);animation:pulse 1.5s infinite}
+
+/* MARQUEE */
+.marquee-wrap{
+  padding:20px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  overflow:hidden;background:rgba(255,255,255,0.02);
+}
+.marquee-track{display:flex;gap:0;animation:marquee 20s linear infinite;width:max-content}
+.marquee-item{
+  display:flex;align-items:center;gap:12px;padding:0 40px;
+  font-size:12px;font-weight:500;color:rgba(255,255,255,0.3);
+  letter-spacing:0.08em;text-transform:uppercase;white-space:nowrap;
+}
+.marquee-sep{width:4px;height:4px;border-radius:50%;background:var(--red);flex-shrink:0}
+
+/* SECTIONS */
+section{padding:100px 48px}
+.section-eyebrow{
+  font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--red);margin-bottom:16px;display:flex;align-items:center;gap:10px;
+}
+.section-eyebrow::before{content:'';width:20px;height:1px;background:var(--red)}
+.section-title{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(36px,4vw,52px);line-height:1.05;letter-spacing:-0.025em;
+  margin-bottom:20px;
+}
+.section-title em{font-family:'Instrument Serif',serif;font-style:italic;color:var(--red)}
+.section-body{font-size:16px;color:var(--muted);line-height:1.75;font-weight:300;max-width:500px}
+
+/* PILLARS */
+.pillars{background:var(--dark2)}
+.pillars-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.pillar-list{margin-top:48px;display:flex;flex-direction:column;gap:0}
+.pillar-item{
+  display:flex;gap:20px;align-items:flex-start;
+  padding:24px 0;border-bottom:1px solid var(--border);
+  transition:all 0.3s;cursor:default;
+}
+.pillar-item:first-child{border-top:1px solid var(--border)}
+.pillar-item:hover .pillar-num{color:var(--red)}
+.pillar-num{
+  font-family:'Syne',sans-serif;font-size:13px;font-weight:700;
+  color:rgba(255,255,255,0.2);width:32px;flex-shrink:0;padding-top:3px;
+  transition:color 0.3s;
+}
+.pillar-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:6px}
+.pillar-desc{font-size:14px;color:var(--muted);line-height:1.65}
+.pillar-tag{
+  display:inline-block;margin-top:10px;font-size:10px;font-weight:600;
+  padding:3px 10px;border-radius:4px;letter-spacing:0.06em;text-transform:uppercase;
+}
+.tag-red{background:rgba(226,0,26,0.15);color:var(--red)}
+.tag-yellow{background:rgba(255,208,0,0.12);color:var(--yellow)}
+.tag-white{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.5)}
+
+/* PILLARS VISUAL */
+.pillars-visual{position:relative;padding-bottom:40px}
+.big-card{
+  background:var(--dark3);border:1px solid rgba(255,255,255,0.06);
+  border-radius:20px;overflow:hidden;
+}
+.big-card-header{
+  background:var(--red);padding:20px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.big-card-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700}
+.big-card-body{padding:24px}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.stat-box{background:rgba(255,255,255,0.04);border-radius:10px;padding:16px}
+.stat-val{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--white)}
+.stat-lbl{font-size:11px;color:rgba(255,255,255,0.35);margin-top:4px}
+.progress-list{display:flex;flex-direction:column;gap:12px}
+.prog-item{}
+.prog-header{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:6px}
+.prog-track{height:4px;background:rgba(255,255,255,0.06);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;border-radius:2px;background:var(--red)}
+.prog-fill.y{background:var(--yellow)}
+.prog-fill.g{background:#22C55E}
+.float-badge{
+  position:absolute;bottom:0px;right:-20px;
+  background:var(--yellow);color:var(--dark);
+  border-radius:14px;padding:14px 20px;
+  font-family:'Syne',sans-serif;font-size:13px;font-weight:700;
+  box-shadow:0 20px 40px rgba(0,0,0,0.4);
+}
+.float-badge-sub{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:400;opacity:0.6;margin-top:2px}
+
+/* FEATURES */
+.features{background:var(--dark)}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:20px;overflow:hidden;margin-top:64px}
+.feat-item{
+  background:var(--dark);padding:36px 32px;transition:background 0.3s;cursor:default;position:relative;overflow:hidden;
+}
+.feat-item::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 0% 100%,rgba(226,0,26,0.06) 0%,transparent 60%);
+  opacity:0;transition:opacity 0.3s;
+}
+.feat-item:hover{background:var(--dark2)}
+.feat-item:hover::after{opacity:1}
+.feat-icon{
+  width:48px;height:48px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;margin-bottom:20px;
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);
+}
+.feat-title{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:10px}
+.feat-desc{font-size:13px;color:var(--muted);line-height:1.65}
+.feat-arrow{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;color:var(--red);font-weight:500;margin-top:16px;
+  opacity:0;transform:translateX(-8px);transition:all 0.3s;
+}
+.feat-item:hover .feat-arrow{opacity:1;transform:translateX(0)}
+
+/* DOMAINS */
+.domains{background:var(--dark2);overflow:hidden}
+.domains-header{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:64px}
+.domains-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.domain-card{
+  background:var(--dark);border:1px solid rgba(255,255,255,0.06);
+  border-radius:14px;padding:24px 16px;text-align:center;
+  transition:all 0.3s;cursor:default;position:relative;overflow:hidden;
+}
+.domain-card::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  transform:scaleX(0);transform-origin:left;transition:transform 0.3s;
+}
+.domain-card.dc1::before{background:var(--red)}
+.domain-card.dc2::before{background:#3B82F6}
+.domain-card.dc3::before{background:#22C55E}
+.domain-card.dc4::before{background:var(--yellow)}
+.domain-card.dc5::before{background:#A855F7}
+.domain-card.dc6::before{background:#F97316}
+.domain-card:hover::before{transform:scaleX(1)}
+.domain-card:hover{background:var(--dark3);transform:translateY(-4px)}
+.domain-icon{font-size:28px;margin-bottom:12px}
+.domain-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:4px}
+.domain-count{font-size:11px;color:rgba(255,255,255,0.3)}
+
+/* AI TNA */
+.ai-section{background:var(--dark);position:relative;overflow:hidden}
+.ai-bg-text{
+  position:absolute;right:-40px;top:50%;transform:translateY(-50%);
+  font-family:'Syne',sans-serif;font-size:200px;font-weight:800;
+  color:rgba(255,255,255,0.015);line-height:1;pointer-events:none;letter-spacing:-10px;
+  white-space:nowrap;
+}
+.ai-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.chat-ui{
+  background:var(--dark2);border:1px solid rgba(255,255,255,0.08);
+  border-radius:20px;overflow:hidden;
+}
+.chat-topbar{
+  display:flex;align-items:center;gap:12px;padding:16px 20px;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  background:rgba(255,255,255,0.02);
+}
+.chat-dots{display:flex;gap:6px}
+.cdot{width:10px;height:10px;border-radius:50%}
+.cdot1{background:#FF5F57}.cdot2{background:#FEBC2E}.cdot3{background:#28C840}
+.chat-badge{
+  margin-left:auto;background:rgba(226,0,26,0.15);border:1px solid rgba(226,0,26,0.2);
+  color:var(--red);font-size:11px;font-weight:600;padding:3px 10px;border-radius:100px;
+  display:flex;align-items:center;gap:5px;
+}
+.chat-badge-dot{width:5px;height:5px;border-radius:50%;background:var(--red);animation:pulse 1.5s infinite}
+.chat-body{padding:20px;display:flex;flex-direction:column;gap:12px}
+.msg{padding:12px 16px;border-radius:12px;font-size:13px;line-height:1.6;max-width:88%}
+.msg-ai{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.8);align-self:flex-start;border-radius:4px 12px 12px 12px}
+.msg-user{background:var(--red);color:var(--white);align-self:flex-end;border-radius:12px 4px 12px 12px}
+.msg-typing{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.3);font-style:italic;align-self:flex-start;border-radius:4px 12px 12px 12px;font-size:12px}
+.score-bar{
+  padding:16px 20px;border-top:1px solid rgba(255,255,255,0.06);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+}
+.sc{text-align:center}
+.sc-val{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--yellow)}
+.sc-lbl{font-size:10px;color:rgba(255,255,255,0.3);margin-top:3px}
+.ai-steps{display:flex;flex-direction:column;gap:20px;margin-top:40px}
+.ai-step{
+  display:flex;gap:20px;align-items:flex-start;
+  padding:20px;border-radius:12px;border:1px solid transparent;
+  transition:all 0.3s;cursor:default;
+}
+.ai-step:hover{background:rgba(255,255,255,0.03);border-color:rgba(255,255,255,0.06)}
+.step-circle{
+  width:36px;height:36px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:13px;font-weight:700;
+}
+.sc1{background:rgba(226,0,26,0.2);color:var(--red)}
+.sc2{background:rgba(255,208,0,0.15);color:var(--yellow)}
+.sc3{background:rgba(34,197,94,0.15);color:#22C55E}
+.step-content .step-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:5px}
+.step-content .step-desc{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* CTA */
+.cta{
+  background:var(--red);position:relative;overflow:hidden;
+  padding:120px 48px;
+}
+.cta-big-vi{
+  position:absolute;right:-60px;bottom:-80px;
+  font-family:'Syne',sans-serif;font-size:300px;font-weight:800;
+  color:rgba(255,255,255,0.06);line-height:1;pointer-events:none;letter-spacing:-20px;
+  user-select:none;
+}
+.cta-content{position:relative;z-index:1;max-width:700px}
+.cta-pre{font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:20px}
+.cta-title{
+  font-family:'Syne',sans-serif;font-size:clamp(40px,5vw,64px);
+  font-weight:800;line-height:1;letter-spacing:-0.025em;margin-bottom:20px;
+}
+.cta-title em{font-family:'Instrument Serif',serif;font-style:italic;color:var(--yellow)}
+.cta-sub{font-size:17px;color:rgba(255,255,255,0.7);line-height:1.65;margin-bottom:44px;max-width:480px}
+.cta-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn-cta{
+  font-size:15px;color:var(--red);background:var(--white);
+  border:none;border-radius:10px;padding:15px 32px;cursor:pointer;
+  font-family:'Syne',sans-serif;font-weight:700;transition:all 0.2s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-cta:hover{background:var(--off);transform:translateY(-2px)}
+.btn-cta-ghost{
+  font-size:15px;color:var(--white);background:none;
+  border:1.5px solid rgba(255,255,255,0.35);border-radius:10px;padding:14px 30px;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-weight:400;transition:all 0.2s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-cta-ghost:hover{border-color:rgba(255,255,255,0.7)}
+
+/* FOOTER */
+footer{
+  background:var(--dark2);padding:64px 48px 32px;
+  border-top:1px solid var(--border);
+}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;padding-bottom:48px;border-bottom:1px solid var(--border)}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.footer-desc{font-size:13px;color:rgba(255,255,255,0.35);line-height:1.7;max-width:240px;font-weight:300}
+.footer-col-head{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:18px}
+.footer-col a{display:block;font-size:13px;color:rgba(255,255,255,0.35);text-decoration:none;margin-bottom:11px;transition:color 0.2s;font-weight:300}
+.footer-col a:hover{color:var(--white)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:28px}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.2)}
+.footer-pills{display:flex;gap:8px}
+.footer-pill{
+  font-size:10px;color:rgba(255,255,255,0.25);
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);
+  padding:4px 12px;border-radius:100px;letter-spacing:0.05em;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeLeft{from{opacity:0;transform:translateX(40px) translateY(-50%)}to{opacity:1;transform:translateX(0) translateY(-50%)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+@keyframes float{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 10px))}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-mark">
+      <div class="logo-vi">Vi</div>
+      <div class="logo-dot"></div>
+    </div>
+    <div class="nav-name">Learning <span>Hub</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="#pillars">Platform</a>
+    <a href="#domains">Domains</a>
+    <a href="#features">Features</a>
+    <a href="#ai">AI TNA</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <a href="#" class="btn-outline">Sign In</a>
+    <a href="#" class="btn-red">Get Started &rarr;</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Vi Enterprise Learning Platform</div>
+    <h1>Skill the<br><span class="serif">future</span> of<br><span class="outline">Telecom.</span></h1>
+    <p class="hero-sub">One platform for Training Need Analysis, on-demand courses, and hands-on technical labs — built exclusively for Vodafone Idea engineers.</p>
+    <div class="hero-actions">
+      <button class="btn-hero">Start Learning &rarr;</button>
+      <button class="btn-hero-ghost">&#9654;&nbsp; Watch Demo</button>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="card card-main">
+      <div class="card-header">
+        <div class="card-dot green"></div>
+        <div class="card-title">My Learning Dashboard</div>
+        <div class="ai-chip" style="margin-left:auto;margin-bottom:0"><div class="ai-dot"></div>Live</div>
+      </div>
+      <div class="card-label">Current course</div>
+      <div class="card-val">5G Core Network</div>
+      <div class="card-sub">Module 4 of 8 &middot; 2h 15m remaining</div>
+      <div class="bar-row">
+        <div class="bar-label"><span>5G Core Network</span><span>72%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:72%"></div></div>
+      </div>
+      <div class="bar-row" style="margin-top:10px">
+        <div class="bar-label"><span>Kubernetes Lab</span><span>91%</span></div>
+        <div class="bar-track"><div class="bar-fill green" style="width:91%"></div></div>
+      </div>
+      <div class="bar-row" style="margin-top:10px">
+        <div class="bar-label"><span>AI/ML Fundamentals</span><span>38%</span></div>
+        <div class="bar-track"><div class="bar-fill yellow" style="width:38%"></div></div>
+      </div>
+    </div>
+    <div class="card card-sm">
+      <div class="card-sm-row">
+        <div class="card-sm-item">
+          <div class="card-sm-val" style="color:var(--yellow)">84</div>
+          <div class="card-sm-lbl">TNA Score</div>
+        </div>
+        <div class="card-sm-item">
+          <div class="card-sm-val" style="color:#22C55E">L3</div>
+          <div class="card-sm-lbl">Proficiency</div>
+        </div>
+        <div class="card-sm-item">
+          <div class="card-sm-val">3</div>
+          <div class="card-sm-lbl">Certs Earned</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll to explore</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><div class="marquee-sep"></div>5G Technology</div>
+    <div class="marquee-item"><div class="marquee-sep"></div>Cloud Native</div>
+    <div class="marquee-item"><div class="marquee-sep"></div>DevOps &amp; CI/CD</div>
+    <div class="marquee-item"><div class="marquee-sep"></div>AI / ML Engineering</div>
+    <div class="marquee-item"><div class="marquee-sep"></div>Network Automation</div>
+    <div class="marquee-item"><div class="marquee-sep"></div>Kubernetes</div>
+    <div class="marquee-item"><div class="marquee-sep"></div>Telecom Core</div>
+    <div class="marquee-item"><div class="marquee-sep"></div>BGP &amp; MPLS</div>
+    <div class="marquee-item"><div class="marquee-sep"></div>AI-Powered TNA</div>
+    <div class="marquee-item"><div class="marquee-sep"></div>Vi Certifications</div>
+    <div class="marquee-item"><div class="marquee-sep"></div>5G Technology</div>
+    <div class="marquee-item"><div class="marquee-sep"></div>Cloud Native</div>
+    <div class="marquee-item"><div class="marquee-sep"></div>DevOps &amp; CI/CD</div>
+    <div class="marquee-item"><div class="marquee-sep"></div>AI / ML Engineering</div>
+    <div class="marquee-item"><div class="marquee-sep"></div>Network Automation</div>
+    <div class="marquee-item"><div class="marquee-sep"></div>Kubernetes</div>
+    <div class="marquee-item"><div class="marquee-sep"></div>Telecom Core</div>
+    <div class="marquee-item"><div class="marquee-sep"></div>BGP &amp; MPLS</div>
+    <div class="marquee-item"><div class="marquee-sep"></div>AI-Powered TNA</div>
+    <div class="marquee-item"><div class="marquee-sep"></div>Vi Certifications</div>
+  </div>
+</div>
+
+<!-- PILLARS -->
+<section class="pillars" id="pillars">
+  <div class="pillars-layout">
+    <div class="pillars-text">
+      <div class="section-eyebrow">What We Offer</div>
+      <h2 class="section-title">Everything your<br>team needs to<br><em>grow.</em></h2>
+      <p class="section-body">The Vi Learning Hub brings together skill assessment, structured learning, and hands-on practice — all on a single platform designed for telecom professionals.</p>
+      <div class="pillar-list">
+        <div class="pillar-item">
+          <div class="pillar-num">01</div>
+          <div class="pillar-body">
+            <div class="pillar-title">Training Need Analysis</div>
+            <div class="pillar-desc">Identify exactly where skill gaps exist — for each engineer, each role. AI-powered interviews via Claude go deep where MCQs can't.</div>
+            <span class="pillar-tag tag-red">AI-Powered</span>
+          </div>
+        </div>
+        <div class="pillar-item">
+          <div class="pillar-num">02</div>
+          <div class="pillar-body">
+            <div class="pillar-title">Self-Paced Video Courses</div>
+            <div class="pillar-desc">Screen-recorded HD courses with professional voice-over. Learn at your own pace with chapter-level progress tracking and bookmarking.</div>
+            <span class="pillar-tag tag-white">On Demand</span>
+          </div>
+        </div>
+        <div class="pillar-item">
+          <div class="pillar-num">03</div>
+          <div class="pillar-body">
+            <div class="pillar-title">Hands-On Technical Labs</div>
+            <div class="pillar-desc">Practice on real sandboxed environments — browser-based, no setup required. From 5G Core to ML model deployment, learn by doing.</div>
+            <span class="pillar-tag tag-yellow">6+ Domains</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pillars-visual">
+      <div class="big-card">
+        <div class="big-card-header">
+          <div class="big-card-title">Team Skill Overview</div>
+          <div style="font-size:12px;opacity:0.7">Engineering Division &middot; Q1 2026</div>
+        </div>
+        <div class="big-card-body">
+          <div class="stat-grid">
+            <div class="stat-box"><div class="stat-val">2,000+</div><div class="stat-lbl">Active Learners</div></div>
+            <div class="stat-box"><div class="stat-val">27+</div><div class="stat-lbl">Hours of Content</div></div>
+            <div class="stat-box"><div class="stat-val">8</div><div class="stat-lbl">Live Labs</div></div>
+            <div class="stat-box"><div class="stat-val">20</div><div class="stat-lbl">Job Role TNAs</div></div>
+          </div>
+          <div class="progress-list">
+            <div class="prog-item">
+              <div class="prog-header"><span>5G &amp; Telecom</span><span>78%</span></div>
+              <div class="prog-track"><div class="prog-fill" style="width:78%"></div></div>
+            </div>
+            <div class="prog-item">
+              <div class="prog-header"><span>Cloud &amp; DevOps</span><span>63%</span></div>
+              <div class="prog-track"><div class="prog-fill y" style="width:63%"></div></div>
+            </div>
+            <div class="prog-item">
+              <div class="prog-header"><span>AI / ML</span><span>41%</span></div>
+              <div class="prog-track"><div class="prog-fill g" style="width:41%"></div></div>
+            </div>
+            <div class="prog-item">
+              <div class="prog-header"><span>Networking</span><span>85%</span></div>
+              <div class="prog-track"><div class="prog-fill" style="width:85%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="float-badge">
+        <div>Vi-Branded Certificates</div>
+        <div class="float-badge-sub">Issued on completion &middot; QR Verified</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOMAINS -->
+<section class="domains" id="domains">
+  <div class="domains-header">
+    <div>
+      <div class="section-eyebrow">Learning Domains</div>
+      <h2 class="section-title">Built for every<br>Vi <em>engineer.</em></h2>
+    </div>
+    <p class="section-body">Six deep technical domains, each with dedicated courses, labs, and role-specific TNA assessments — all aligned to Vi's technology stack.</p>
+  </div>
+  <div class="domains-grid">
+    <div class="domain-card dc1"><div class="domain-icon">📡</div><div class="domain-name">Telecom &amp; 5G</div><div class="domain-count">6 courses &middot; 2 labs</div></div>
+    <div class="domain-card dc2"><div class="domain-icon">☁️</div><div class="domain-name">Cloud Infra</div><div class="domain-count">5 courses &middot; 2 labs</div></div>
+    <div class="domain-card dc3"><div class="domain-icon">⚙️</div><div class="domain-name">DevOps &amp; CI/CD</div><div class="domain-count">4 courses &middot; 2 labs</div></div>
+    <div class="domain-card dc4"><div class="domain-icon">🤖</div><div class="domain-name">AI / ML</div><div class="domain-count">5 courses &middot; 1 lab</div></div>
+    <div class="domain-card dc5"><div class="domain-icon">🌐</div><div class="domain-name">Networking</div><div class="domain-count">4 courses &middot; 2 labs</div></div>
+    <div class="domain-card dc6"><div class="domain-icon">🐳</div><div class="domain-name">Cloud Native</div><div class="domain-count">3 courses &middot; 1 lab</div></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end">
+    <div>
+      <div class="section-eyebrow">Platform Features</div>
+      <h2 class="section-title">Designed for the<br>way <em>engineers</em> learn.</h2>
+    </div>
+    <a href="#" class="btn-outline" style="margin-bottom:8px">Explore all features &rarr;</a>
+  </div>
+  <div class="feat-grid">
+    <div class="feat-item">
+      <div class="feat-icon">🧠</div>
+      <div class="feat-title">AI Interview Assessment</div>
+      <div class="feat-desc">Claude-powered conversational interviews that adapt to your answers — uncovering skill depth that MCQs miss entirely.</div>
+      <div class="feat-arrow">Learn more &rarr;</div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">🎬</div>
+      <div class="feat-title">HD Video Courses</div>
+      <div class="feat-desc">Screen-recorded, professionally narrated courses in 1080p. SCORM-compliant with adaptive streaming and bookmarking.</div>
+      <div class="feat-arrow">Browse catalogue &rarr;</div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">⚡</div>
+      <div class="feat-title">Browser-Based Labs</div>
+      <div class="feat-desc">No installs, no VMs. Spin up a sandboxed lab in seconds and practice on real infrastructure from your browser.</div>
+      <div class="feat-arrow">See labs &rarr;</div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">📊</div>
+      <div class="feat-title">Skill Gap Heatmaps</div>
+      <div class="feat-desc">Real-time analytics showing exactly where your teams need the most focus — by department, role, and domain.</div>
+      <div class="feat-arrow">View demo &rarr;</div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">🏅</div>
+      <div class="feat-title">Vi Certificates</div>
+      <div class="feat-desc">Official Vodafone Idea completion certificates with unique IDs and QR-code verification — earned, not gifted.</div>
+      <div class="feat-arrow">See sample &rarr;</div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">🔔</div>
+      <div class="feat-title">Smart Nudges</div>
+      <div class="feat-desc">Email and mobile push notifications that keep learners on track — personalised reminders, not generic blasts.</div>
+      <div class="feat-arrow">Learn more &rarr;</div>
+    </div>
+  </div>
+</section>
+
+<!-- AI TNA -->
+<section class="ai-section" id="ai">
+  <div class="ai-bg-text">TNA</div>
+  <div class="ai-layout">
+    <div>
+      <div class="section-eyebrow">AI-Powered TNA</div>
+      <h2 class="section-title">Assessment that<br>thinks like an<br><em>interviewer.</em></h2>
+      <p class="section-body">Powered by Claude (Anthropic), our AI Interview mode conducts real technical conversations — not just questions. It listens, adapts, and digs deeper based on your answers.</p>
+      <div class="ai-steps">
+        <div class="ai-step">
+          <div class="step-circle sc1">1</div>
+          <div class="step-content">
+            <div class="step-title">MCQ Assessment</div>
+            <div class="step-desc">Rapid knowledge sweep — randomised, weighted questions per domain and role.</div>
+          </div>
+        </div>
+        <div class="ai-step">
+          <div class="step-circle sc2">2</div>
+          <div class="step-content">
+            <div class="step-title">Scenario-Based Assessment</div>
+            <div class="step-desc">Real-world telecom situations that test decision-making, not just recall.</div>
+          </div>
+        </div>
+        <div class="ai-step">
+          <div class="step-circle sc3">3</div>
+          <div class="step-content">
+            <div class="step-title">AI Conversation Interview</div>
+            <div class="step-desc">A 20&ndash;30 min adaptive conversation with Claude that scores proficiency across 5 levels.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="chat-ui">
+        <div class="chat-topbar">
+          <div class="chat-dots">
+            <div class="cdot cdot1"></div><div class="cdot cdot2"></div><div class="cdot cdot3"></div>
+          </div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.4);margin-left:12px">TNA Interview &mdash; 5G Network Engineer</div>
+          <div class="chat-badge"><div class="chat-badge-dot"></div>Claude AI &middot; Live</div>
+        </div>
+        <div class="chat-body">
+          <div class="msg msg-ai">Walk me through how AMF and SMF interact during a 5G PDU session establishment.</div>
+          <div class="msg msg-user">AMF handles the NAS signalling &mdash; it authenticates the UE and coordinates with the SMF for session setup. SMF selects the UPF, assigns the IP, and manages QoS policies for the PDU session.</div>
+          <div class="msg msg-ai">Good clarity on the separation of concerns. In a network slicing deployment with eMBB and URLLC slices, how would you isolate QoS at the SMF level without impacting UPF performance?</div>
+          <div class="msg msg-typing">Analysing response depth and technical accuracy...</div>
+        </div>
+        <div class="score-bar">
+          <div class="sc"><div class="sc-val">87</div><div class="sc-lbl">Overall</div></div>
+          <div class="sc"><div class="sc-val">92</div><div class="sc-lbl">5G Core</div></div>
+          <div class="sc"><div class="sc-val">81</div><div class="sc-lbl">Slicing</div></div>
+          <div class="sc"><div class="sc-val">L4</div><div class="sc-lbl">Level</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="cta-big-vi">Vi</div>
+  <div class="cta-content">
+    <div class="cta-pre">Get Started Today</div>
+    <h2 class="cta-title">Your team's<br>next level<br>starts <em>here.</em></h2>
+    <p class="cta-sub">Join Vodafone Idea's learning platform. Assess, learn, and practice your way to telecom's future &mdash; all in one place.</p>
+    <div class="cta-actions">
+      <button class="btn-cta">Request Access &rarr;</button>
+      <button class="btn-cta-ghost">Talk to us</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">
+        <div class="logo-mark">
+          <div class="logo-vi">Vi</div>
+          <div class="logo-dot"></div>
+        </div>
+        <div class="nav-name">Learning <span>Hub</span></div>
+      </div>
+      <p class="footer-desc">An enterprise learning platform purpose-built for Vodafone Idea engineers. Hosted securely on Vi's own cloud infrastructure.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-head">Platform</div>
+      <a href="#">Course Catalogue</a>
+      <a href="#">Lab Environments</a>
+      <a href="#">TNA Assessments</a>
+      <a href="#">Certifications</a>
+      <a href="#">Dashboard</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-head">Domains</div>
+      <a href="#">5G &amp; Telecom</a>
+      <a href="#">Cloud Infrastructure</a>
+      <a href="#">DevOps &amp; CI/CD</a>
+      <a href="#">AI &amp; Machine Learning</a>
+      <a href="#">Network Automation</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-head">Support</div>
+      <a href="#">Help Centre</a>
+      <a href="#">Admin Portal</a>
+      <a href="#">Contact Us</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">&copy; 2026 Vodafone Idea Limited &middot; Vi Learning Hub &middot; All rights reserved</div>
+    <div class="footer-pills">
+      <div class="footer-pill">Powered by Claude AI</div>
+      <div class="footer-pill">Hosted on Vi Cloud</div>
+      <div class="footer-pill">WCAG 2.1 AA</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
